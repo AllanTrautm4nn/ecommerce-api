@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-commerce API</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%234f46e5' d='M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 4l.4 2H20a1 1 0 0 1 1 1.2l-1.4 7A2 2 0 0 1 17.6 16H8.4a2 2 0 0 1-2-1.6L4.2 3H2V1h3a1 1 0 0 1 1 .8Z'/></svg>">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <span class="badge" id="status-badge"><span class="dot"></span><span id="status-text">checking…</span></span>
+      <h1>E-commerce API</h1>
+      <p class="lead">Modular REST API for online stores, built with FastAPI, PostgreSQL and Redis.</p>
+      <div class="actions">
+        <a class="btn primary" href="/docs">Interactive docs (Swagger)</a>
+        <a class="btn" href="/redoc">Reference (ReDoc)</a>
+        <a class="btn" href="/openapi.json">OpenAPI schema</a>
+      </div>
+      <p class="meta">Version <span id="version">–</span></p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid">
+      <article class="card">
+        <h2>🔐 Auth</h2>
+        <p>JWT access and refresh tokens, login rate limiting.</p>
+        <ul class="endpoints">
+          <li><span class="m post">POST</span><code>/auth/register</code></li>
+          <li><span class="m post">POST</span><code>/auth/login</code></li>
+          <li><span class="m post">POST</span><code>/auth/refresh</code></li>
+          <li><span class="m get">GET</span><code>/auth/me</code></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>📦 Products</h2>
+        <p>Public catalog with search, sorting and pagination. Admins manage items and stock.</p>
+        <ul class="endpoints">
+          <li><span class="m get">GET</span><code>/products</code></li>
+          <li><span class="m get">GET</span><code>/products/{id}</code></li>
+          <li><span class="m post">POST</span><code>/products</code><span class="lock" title="Admin only">admin</span></li>
+          <li><span class="m patch">PATCH</span><code>/products/{id}</code><span class="lock" title="Admin only">admin</span></li>
+          <li><span class="m patch">PATCH</span><code>/products/{id}/stock</code><span class="lock" title="Admin only">admin</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>🧾 Orders</h2>
+        <p>Atomic stock reservation, validated status flow and cancellation with restock.</p>
+        <ul class="endpoints">
+          <li><span class="m post">POST</span><code>/orders</code></li>
+          <li><span class="m get">GET</span><code>/orders</code></li>
+          <li><span class="m get">GET</span><code>/orders/{id}</code></li>
+          <li><span class="m post">POST</span><code>/orders/{id}/cancel</code></li>
+          <li><span class="m patch">PATCH</span><code>/orders/{id}/status</code><span class="lock" title="Admin only">admin</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="card flow">
+      <h2>Order lifecycle</h2>
+      <div class="steps">
+        <span class="step">pending</span><span class="arrow">→</span>
+        <span class="step">confirmed</span><span class="arrow">→</span>
+        <span class="step">shipped</span><span class="arrow">→</span>
+        <span class="step">delivered</span>
+      </div>
+      <p class="hint">Orders can be cancelled while <strong>pending</strong> or <strong>confirmed</strong>; reserved stock is returned.</p>
+    </section>
+  </main>
+
+  <footer class="container footer">FastAPI · PostgreSQL · Redis · Docker</footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
