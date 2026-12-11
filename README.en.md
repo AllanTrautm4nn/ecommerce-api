@@ -8,7 +8,7 @@ A modular REST API for e-commerce built with **FastAPI**, **PostgreSQL** and **R
 
 | | |
 |---|---|
-| **Live demo** | https://ecommerce-api-rsy4.onrender.com/docs |
+| **Live demo** | https://ecommerce-api-xqji.onrender.com/docs |
 | **Admin** | `admin@demo.com` / `Admin@1234` |
 | **Customer** | `cliente@demo.com` / `Cliente@1234` |
 
